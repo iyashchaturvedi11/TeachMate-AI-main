@@ -1,0 +1,73 @@
+# ================================
+# TeachMate AI - Git Ignore
+# ================================
+
+# ---------- Secrets / Environment ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+backend/.venv/
+
+# ---------- Node / Frontend ----------
+node_modules/
+frontend/node_modules/
+
+dist/
+frontend/dist/
+build/
+frontend/build/
+
+# ---------- Databases ----------
+*.db
+*.sqlite
+*.sqlite3
+teachmate.db
+
+# ---------- Uploaded / Generated Data ----------
+uploads/
+backend/uploads/
+
+# ---------- Runtime / Temporary Files ----------
+*.pid
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Local test/request/response files
+_session_req.json
+lesson_response.json
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- Test / Coverage ----------
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini

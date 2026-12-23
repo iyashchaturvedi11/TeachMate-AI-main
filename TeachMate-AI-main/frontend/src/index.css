@@ -1,0 +1,401 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   TeachMate AI — design tokens & polish
+   Purple/indigo identity kept. Calm lavender background, white cards, deep
+   slate text, soft shadows. All motion is gentle and reduced-motion safe.
+--------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: #1e293b;
+  background:
+    radial-gradient(1200px 520px at 12% -8%, rgba(124, 58, 237, 0.16), transparent 62%),
+    radial-gradient(1100px 500px at 90% -6%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(900px 900px at 50% 115%, rgba(168, 85, 247, 0.10), transparent 55%),
+    linear-gradient(180deg, #f6f4ff 0%, #ffffff 46%, #f7f4ff 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient background — slow, barely-visible atmospheric depth that moves with
+   the page but never competes with content. Pure CSS; respectful of motion
+   preferences. Purely decorative. */
+.tm-bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tm-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+.tm-orb-1 {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle at 35% 30%, rgba(129, 140, 248, 0.34), transparent 68%);
+  animation: tm-drift-1 26s ease-in-out infinite;
+}
+.tm-orb-2 {
+  width: 520px;
+  height: 520px;
+  bottom: -160px;
+  left: -120px;
+  background: radial-gradient(circle at 60% 40%, rgba(168, 85, 247, 0.28), transparent 68%);
+  animation: tm-drift-2 32s ease-in-out infinite;
+}
+.tm-orb-3 {
+  width: 340px;
+  height: 340px;
+  bottom: 22%;
+  right: -110px;
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.22), transparent 66%);
+  animation: tm-drift-3 38s ease-in-out infinite;
+}
+@keyframes tm-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-26px, 22px, 0) scale(1.06); }
+}
+@keyframes tm-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -28px, 0) scale(1.08); }
+}
+@keyframes tm-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-18px, -12px, 0) scale(1.05); }
+}
+
+/* Extremely subtle grid to give the backdrop a quiet "learning space" texture. */
+.tm-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.22);
+  color: #1e1b4b;
+}
+
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable surfaces
+--------------------------------------------------------------------------- */
+
+.tm-card {
+  background: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(49, 46, 129, 0.04),
+    0 18px 40px -24px rgba(49, 46, 129, 0.28);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.tm-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.24);
+  box-shadow:
+    0 2px 4px rgba(49, 46, 129, 0.05),
+    0 28px 52px -26px rgba(79, 70, 229, 0.36);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-card { transition: none; }
+  .tm-card:hover { transform: none; }
+}
+
+.tm-glass {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.14);
+}
+
+/* Glassy configuration surface with a subtle gradient border. */
+.tm-glass-form {
+  position: relative;
+  border-radius: 1.4rem;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.34), rgba(255, 255, 255, 0.55) 42%, rgba(168, 85, 247, 0.3));
+  box-shadow: 0 26px 60px -30px rgba(79, 70, 229, 0.4);
+  isolation: isolate;
+}
+.tm-glass-form::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(1.4rem - 1px);
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  z-index: -1;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+--------------------------------------------------------------------------- */
+
+.tm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #fff;
+  border-radius: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 14px 28px -14px rgba(79, 70, 229, 0.55);
+  transition: transform 160ms ease, box-shadow 200ms ease, filter 160ms ease;
+  will-change: transform;
+}
+.tm-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px -14px rgba(79, 70, 229, 0.62);
+}
+.tm-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+  box-shadow: 0 8px 18px -10px rgba(79, 70, 229, 0.5);
+}
+.tm-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Premium soft glow that appears on the primary CTA when hovered. */
+.tm-btn-glow {
+  position: relative;
+}
+.tm-btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(130% 95% at 50% 8%, rgba(196, 181, 253, 0.6), transparent 62%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.tm-btn-glow:hover:not(:disabled)::after {
+  opacity: 0.55;
+}
+.tm-btn-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tm-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 0.65rem;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.tm-btn-ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.tm-btn-ghost:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.tm-btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Form controls
+--------------------------------------------------------------------------- */
+
+.tm-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.tm-input::placeholder {
+  color: #94a3b8;
+}
+.tm-input:hover {
+  border-color: #c7d2fe;
+}
+.tm-input:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+}
+
+.tm-select {
+  width: 100%;
+  appearance: none;
+  padding: 0.85rem 2.4rem 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  color: #0f172a;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.tm-select:hover {
+  border-color: #c7d2fe;
+}
+.tm-select:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+}
+
+.tm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tm-err {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion & micro-interactions (150–420ms, gentle)
+--------------------------------------------------------------------------- */
+
+@keyframes tm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tm-rise {
+  animation: tm-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tm-soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.tm-soft-pulse {
+  animation: tm-soft-pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Illustrated female AI teacher (inline SVG, no photos) — lightweight CSS
+   effects only. Eyes blink via .tm-svg-eye; a subtle head nod uses
+   .tm-head-nod while speaking; whole-presenter breathing uses
+   .tm-photo-motion below.
+--------------------------------------------------------------------------- */
+
+@keyframes tm-svg-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  91% { transform: scaleY(0.08); }
+  94% { transform: scaleY(1); }
+}
+.tm-svg-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tm-svg-blink 6.5s ease-in-out infinite;
+}
+
+@keyframes tm-head-nod {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(1.25px) rotate(0.4deg); }
+}
+.tm-head-nod {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  will-change: transform;
+  animation: tm-head-nod 3.8s ease-in-out infinite;
+}
+
+/* Very gentle whole-presenter motion while speaking: breathing + a micro
+   shift. No large rotation, no bouncing, no floating. */
+@keyframes tm-presenter-motion {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(-0.5%, 0.35%, 0) scale(1.008); }
+  55% { transform: translate3d(0.55%, -0.25%, 0) scale(1.004); }
+  80% { transform: translate3d(-0.3%, 0.2%, 0) scale(1); }
+}
+.tm-photo-motion {
+  transform-origin: 50% 60%;
+  will-change: transform;
+  animation: tm-presenter-motion 5.6s ease-in-out infinite;
+}
+
+/* Pulsing rings around the teacher while speaking. */
+@keyframes teaching-ring-pulse {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.teaching-ring {
+  animation: teaching-ring-pulse 2s ease-out infinite;
+}
+
+/* Equalizer bars next to the "Speaking…" indicator. */
+@keyframes speak-bar {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.speak-bar {
+  transform-origin: center;
+  animation: speak-bar 1s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — respect the learner's OS preference.
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
