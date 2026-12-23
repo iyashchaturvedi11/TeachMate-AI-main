@@ -1,6 +1,6 @@
-# Learning Brains AI Teacher
+# Tech mate AI Teacher
 
-Learning Brains AI Teacher is an adaptive AI study companion that creates personalized lesson plans and guides learners through interactive study sessions. It supports learning from a topic or from uploaded PDF materials.
+Tech mate AI Teacher is an adaptive AI study companion that creates personalized lesson plans and guides learners through interactive study sessions. It supports learning from a topic or from uploaded PDF materials.
 
 The project uses a React and TypeScript frontend with a FastAPI backend. OpenRouter-compatible language models generate lesson plans, explanations, follow-up questions, and visual content.
 
